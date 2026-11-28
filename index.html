@@ -446,6 +446,7 @@ nav.tabs button:nth-child(1) svg{color:#FDE68A}nav.tabs button:nth-child(2) svg{
 .kpi span{font-size:13px;opacity:.95}
 .kpi.k1{background:linear-gradient(135deg,#4F46E5,#7C3AED)}.kpi.k2{background:linear-gradient(135deg,#059669,#34D399)}.kpi.k3{background:linear-gradient(135deg,#E11D48,#FB923C)}.kpi.k4{background:linear-gradient(135deg,#0284C7,#22D3EE)}
 .rngnote{margin:-6px 0 12px}
+.racts{display:flex;gap:6px;flex-wrap:wrap}.racts .btn{min-height:32px;padding:3px 8px;font-size:13px}
 /* theme picker */
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 .skinpick{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--rule-2);background:var(--leaf);color:var(--ink);border-radius:12px;padding:8px 8px 10px;cursor:pointer;font:inherit}
@@ -782,6 +783,7 @@ const state={
   statements:[],   // {id,name,bank,pw?}  runtime: rows, pages, pdf
   hisaab:[],       // {id,created,date,amount,name,bank,note} apna likha hua hisaab
   entries:[],      // {id,created,date,amount,dir,sender,bank,ref,note,img,ocrText,match,lock,status}
+  rowDates:{},   // {rowId:'YYYY-MM-DD'} haath se badli hui line ki tareekh
   ui:{from:'',to:'',tab:'dash',stmtSel:'',zoom:100,focusRow:null,searchHits:new Set(),showAll:false}
 };
 const RT={dupE:new Map(),dupH:new Map(),hl:new Map(),hByRow:new Map(),hByEntry:new Map(),rows:new Map(),pages:{},used:new Set(),transfers:[],xfer:new Map(),pdf:{},crops:new Map()}; // runtime
@@ -790,7 +792,7 @@ const DB={db:null,
   tx(mode,fn){return new Promise((res,rej)=>{if(!this.db)return res(null);const t=this.db.transaction('kv',mode);const st=t.objectStore('kv');const r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
   get(k){return this.tx('readonly',s=>s.get(k))},set(k,v){return this.tx('readwrite',s=>s.put(v,k))},del(k){return this.tx('readwrite',s=>s.delete(k))}
 };
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{try{if(state.settings.noSave){await DB.set('state',{settings:state.settings,entries:[],statements:[]});return}await DB.set('state',{settings:state.settings,entries:state.entries,hisaab:state.hisaab,statements:state.statements.map(s=>({id:s.id,name:s.name,bank:s.bank,pw:s.pw||'',dateMode:s.dateMode||''}))})}catch(e){console.warn(e);toast('Save nahi hua — storage full?')}},350)}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{try{if(state.settings.noSave){await DB.set('state',{settings:state.settings,entries:[],statements:[]});return}await DB.set('state',{settings:state.settings,entries:state.entries,hisaab:state.hisaab,rowDates:state.rowDates,statements:state.statements.map(s=>({id:s.id,name:s.name,bank:s.bank,pw:s.pw||'',dateMode:s.dateMode||''}))})}catch(e){console.warn(e);toast('Save nahi hua — storage full?')}},350)}
 
 /* ============ PDF / statement parsing ============ */
 const RS=1.6;
@@ -1121,8 +1123,9 @@ const rowCredit=r=>r.credit??r.amounts[0]??null;
    bd(r)    = bank ki apni asli tareekh (Settings: Value Date ya Posting Date)
    rowDay(r)= us line ka din: pehle screenshot ki tareekh, phir hisaab ki tareekh, warna bd(r)
    Filter sirf isi din ko dekhta hai; kuch bhi khud se nahi jorta. */
-const bd=r=>((state.settings.bankDate==='post'?r.date:(r.vdate||r.date))||'');
+const bd=r=>(state.rowDates[r.id]||(state.settings.bankDate==='post'?r.date:(r.vdate||r.date))||'');
 function rowDay(r){
+  if(state.rowDates[r.id])return state.rowDates[r.id];
   const e=RT.eByRow&&RT.eByRow.get(r.id);if(e&&e.date)return e.date;
   const hid=RT.hByRow&&RT.hByRow.get(r.id);if(hid){const h=(state.hisaab||[]).find(x=>x.id===hid);if(h&&h.date)return h.date}
   return bd(r);
@@ -1214,7 +1217,7 @@ function renderDash(){
   $('#dashDates').innerHTML=tbl(grp(e=>e.date).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>[k==='—'?'—':fmtDate(k),v]),'Tareekh');
   $('#orphCount').textContent=orph.length?`(${orph.length})`:'';
   renderMoneyMoves();
-  $('#dashOrphans').innerHTML=!state.statements.length?'<div class="empty">Statement daalne ke baad yahan woh paisa dikhega jo bank mein aaya magar us ka screenshot nahi mila.</div>':orph.length?`<div class="tscroll"><table class="t"><tr><th>Transaction Date</th><th>Value Date</th><th>Naam</th><th>Bank</th><th class="n">Credit</th><th class="n">Page</th></tr>${orph.slice(0,200).map(r=>`<tr class="click" data-row="${r.id}"><td class="num">${fmtDate(r.date)}</td><td class="num muted">${vdCell(r)}</td><td title="${esc(r.text)}">${esc(party(r).name||'—')} ${rowHMark(r)}</td><td>${esc(party(r).bank||'—')}</td><td class="n">${fmtAmt(rowCredit(r))}</td><td class="n">${r.page}</td></tr>`).join('')}</table></div>`:'<div class="empty">Har credit ka screenshot mojood hai.</div>';
+  $('#dashOrphans').innerHTML=!state.statements.length?'<div class="empty">Statement daalne ke baad yahan woh paisa dikhega jo bank mein aaya magar us ka screenshot nahi mila.</div>':orph.length?`<div class="tscroll"><table class="t"><tr><th>#</th><th>Transaction Date</th><th>Value Date</th><th>Naam</th><th>Bank</th><th class="n">Credit</th><th class="n">Page</th><th></th></tr>${orph.slice(0,200).map(r=>`<tr class="click" data-row="${r.id}"><td class="num">${r.seq+1}</td><td class="num">${fmtDate(r.date)}</td><td class="num muted">${vdCell(r)}</td><td title="${esc(r.text)}">${esc(party(r).name||'—')} ${rowHMark(r)}</td><td>${esc(party(r).bank||'—')}</td><td class="n">${fmtAmt(rowCredit(r))}</td><td class="n">${r.page}</td><td>${rowActs(r)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Har credit ka screenshot mojood hai.</div>';
 }
 function cleanLine(r){
   let t=r.text;if(r.dateRaw)t=t.replace(r.dateRaw,'');for(const o of (r.otherRaw||[]))t=t.replace(o,'');
@@ -1340,11 +1343,29 @@ function rowInfo(rowId){
     ${e?`<div class="mbox ok" style="margin-top:10px">Match: <b>${esc(e.sender||'—')}</b>, ${esc(e.bank||'—')}, ${fmtAmt(e.amount)}, ${fmtDate(e.date)}${e.img?`<img src="${e.img}" style="display:block;max-width:180px;margin-top:6px;">`:''}</div>`:(xf?`<div class="mbox" style="margin-top:10px;border-left-color:var(--indigo);background:var(--indigo-wash)">${esc(sayTransfer(xf.t))}</div>`:'<div class="sm muted" style="margin-top:10px">Is line ke saath koi screenshot nahi mila.</div>')}
     <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" onclick="closeModal()">Band karo</button></div>`);
 }
+const rowActs=r=>`<span class="racts"><button class="btn sm" data-rdate="${r.id}" title="Is line ki sahi tareekh likhein">${state.rowDates[r.id]?'📅 '+fmtDate(state.rowDates[r.id]):'📅 Date badlein'}</button>${RT.eByRow&&RT.eByRow.has(r.id)?'':`<button class="btn sm" data-rshot="${r.id}" title="Is line ke liye screenshot jorein">🖼 Screenshot</button>`}</span>`;
+function rowDateModal(id){
+  const r=RT.rows.get(id);if(!r)return;const cur=state.rowDates[id]||'';
+  openModal(`<h2>Line #${r.seq+1}: tareekh theek karein</h2>
+   <p class="sm muted">${esc(partyText(r))} · ${fmtAmt(rowCredit(r)??r.debit)} · Bank Date: <b>${fmtDate(r.date)}</b> · Value Date: <b>${vdCell(r)}</b></p>
+   <label class="f">Ye entry asal mein kis din ki hai?</label><input type="date" id="rdIn" value="${cur||bd(r)}">
+   <p class="sm muted">Is tareekh ke din ke hisaab mein jayegi. Chuni hui date range se bahar ki ho to yahan se hat jayegi. Baqi data nahi badalta.</p>
+   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="rdReset">Bank wali wapas</button><button class="btn" onclick="closeModal()">Band</button><button class="btn pri" id="rdSave">Save</button></div>`);
+  $('#rdSave').onclick=()=>{const v=$('#rdIn').value;if(v)state.rowDates[id]=v;closeModal();save();runMatch();renderAll();renderRowsTable();toast('Line ki tareekh badal di')};
+  $('#rdReset').onclick=()=>{delete state.rowDates[id];closeModal();save();runMatch();renderAll();renderRowsTable()};
+}
+function rowShotPick(id){
+  const r=RT.rows.get(id);if(!r)return;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;let img='';try{img=await compressImg(f)}catch(_){}
+    const p=party(r);const e={id:uid(),created:Date.now(),date:rowDay(r),time:'',amount:rowCredit(r)??r.debit,dir:r.debit!=null&&rowCredit(r)==null?'out':'in',sender:p.name,bank:p.bank,ref:'',note:'Line #'+(r.seq+1)+' ke liye haath se jora',img,ocrText:'x',match:{rowId:r.id,score:999,why:'haath se jora'},lock:true,status:'matched'};
+    state.entries.unshift(e);runMatch();save();renderAll();renderRowsTable();toast('Screenshot is line se jur gaya')};
+  inp.click();
+}
 function renderRowsTable(){
   const s=state.statements.find(x=>x.id===state.ui.stmtSel);const T=$('#rowsTbl');if(!s){T.innerHTML='';return}
   T.innerHTML=`<div class="row"><h3 style="margin:0">Parsed transactions — ${esc(s.name)}</h3><span class="sp"></span><span class="sm muted">${s.rows.length} rows${s.cols?'':', credit/debit column pehchana nahi gaya'}</span></div>
-   <div class="tscroll" style="max-height:420px;overflow:auto;margin-top:8px"><table class="t"><tr><th>Pg</th><th>Transaction Date</th><th>Value Date</th><th>Detail</th><th class="n">Debit</th><th class="n">Credit</th><th class="n">Other</th><th class="n">Balance</th></tr>
-   ${s.rows.map(r=>`<tr class="click" data-row="${r.id}"><td>${r.page}</td><td class="num"><b>${fmtDate(r.date)}</b></td><td class="num muted">${vdCell(r)}</td><td class="mono">${esc(cleanLine(r).replace(/<br>/g,' | ').slice(0,110))}</td><td class="n">${fmtNum(r.debit)}</td><td class="n">${fmtNum(r.credit)}</td><td class="n">${r.amounts.map(fmtNum).join(' ')}</td><td class="n">${fmtNum(r.balance)}</td></tr>`).join('')}</table></div>`;
+   <div class="tscroll" style="max-height:420px;overflow:auto;margin-top:8px"><table class="t"><tr><th>#</th><th>Pg</th><th>Transaction Date</th><th>Value Date</th><th>Detail</th><th class="n">Debit</th><th class="n">Credit</th><th class="n">Other</th><th class="n">Balance</th><th></th></tr>
+   ${s.rows.map(r=>`<tr class="click" data-row="${r.id}"><td>${r.seq+1}</td><td>${r.page}</td><td class="num"><b>${fmtDate(r.date)}</b></td><td class="num muted">${vdCell(r)}</td><td class="mono">${esc(cleanLine(r).replace(/<br>/g,' | ').slice(0,110))}</td><td class="n">${fmtNum(r.debit)}</td><td class="n">${fmtNum(r.credit)}</td><td class="n">${r.amounts.map(fmtNum).join(' ')}</td><td class="n">${fmtNum(r.balance)}</td><td>${rowActs(r)}</td></tr>`).join('')}</table></div>`;
 }
 
 /* ============ search ============ */
@@ -1617,6 +1638,8 @@ $('#zoomOut').onclick=()=>{state.ui.zoom=Math.max(50,state.ui.zoom-20);renderVie
 $('#showAllRows').onchange=e=>{state.ui.showAll=e.target.checked;renderOverlays()};
 $('#rowsTblBtn').onclick=()=>{const T=$('#rowsTbl');const on=T.style.display==='none';T.style.display=on?'':'none';if(on)renderRowsTable()};
 document.addEventListener('click',ev=>{
+  const bd1=ev.target.closest('[data-rdate]');if(bd1){ev.stopPropagation();rowDateModal(bd1.dataset.rdate);return}
+  const bs1=ev.target.closest('[data-rshot]');if(bs1){ev.stopPropagation();rowShotPick(bs1.dataset.rshot);return}
   const hl=ev.target.closest('.hl');if(hl){rowInfo(hl.dataset.row);return}
   const tr=ev.target.closest('tr[data-row]');if(tr&&!ev.target.closest('#modalBox')){goToRow(tr.dataset.row);return}
   const te=ev.target.closest('tr[data-entry]');if(te){switchTab('entries');requestAnimationFrame(()=>{const c=$(`.entry[data-id="${te.dataset.entry}"]`);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.animate([{outline:'3px solid #2563eb'},{outline:'3px solid transparent'}],{duration:1600})}})}
@@ -1934,7 +1957,7 @@ function fullRow(it,i,o){
   const bank=(h&&h.bank)||(e&&e.bank)||(r&&party(r).bank)||'';
   const L=h?yes('Hisaab')+`<div class="stmtline">${fmtDate(h.date)}${RT.dupH.has(h.id)?' · <b class="bad">Double likha</b>':''}</div>`:no('Hisaab mein nahi');
   const S=e?(o.shots&&e.img?`<img class="ss" src="${e.img}"><br>`:'')+yes('Screenshot')+`<div class="stmtline">${esc(e.sender||'')}${e.ref?' · '+esc(e.ref):''}${RT.dupE.has(e.id)?' · <b class="bad">Double</b>':''}</div>`:no('Screenshot nahi');
-  const B=r?yes('Statement')+`<div class="stmtline">${esc(bankName(r))}, page ${r.page}<br>Date ${fmtDate(r.date)}${r.vdate&&r.vdate!==r.date?' · Value '+fmtDate(r.vdate):''}</div>`:state.statements.length?no('Statement mein nahi'):'<span>Statement nahi daali</span>';
+  const B=r?yes('Statement')+`<div class="stmtline">${esc(bankName(r))}, page ${r.page}<br>Line #${r.seq+1} · Date ${fmtDate(r.date)}${r.vdate&&r.vdate!==r.date?' · Value '+fmtDate(r.vdate):''}</div>`:state.statements.length?no('Statement mein nahi'):'<span>Statement nahi daali</span>';
   return `<tbody class="pair"><tr><td>${i+1}</td><td>${it.date?fmtDate(it.date):'—'}${it.e&&it.e.time?`<br><small>${esc(it.e.time)}</small>`:''}</td><td><b>${fmtAmt(it.amt)}</b></td><td>${esc(name)}${bank?`<br><small>${esc(bank)}</small>`:''}</td><td>${L}</td><td>${S}</td><td>${B}</td></tr>${r&&o.crops?`<tr class="croprow"><td></td><td colspan="6"><img class="crop" src="${cropRow(r)}" alt="Statement ki line"></td></tr>`:''}</tbody>`;
 }
 function buildFullReport(o){
@@ -2267,7 +2290,7 @@ addEventListener('appinstalled',()=>{installEvt=null;const b=$('#installBtn');if
 (async function boot(){
   fillBankList();
   await DB.open();
-  try{const s=await DB.get('state');if(s){Object.assign(state.settings,s.settings||{});if(!(state.settings.v>=2)){state.settings.dayTol=0;state.settings.v=2}if(!(state.settings.v>=3)){state.settings.noSave=true;state.settings.v=3}state.entries=(s.entries||[]).map(e=>e.status==='ocr'?{...e,status:'pending'}:e);state.hisaab=s.hisaab||[];if(migrateManual())setTimeout(()=>toast('Purani bina-screenshot entries Hisaab mein muntaqil kar di gayin'),1500);state.statements=(s.statements||[]).map(x=>({...x,rows:[]}))}}catch(e){console.warn(e)}
+  try{const s=await DB.get('state');if(s){Object.assign(state.settings,s.settings||{});if(!(state.settings.v>=2)){state.settings.dayTol=0;state.settings.v=2}if(!(state.settings.v>=3)){state.settings.noSave=true;state.settings.v=3}state.entries=(s.entries||[]).map(e=>e.status==='ocr'?{...e,status:'pending'}:e);state.hisaab=s.hisaab||[];state.rowDates=s.rowDates||{};if(migrateManual())setTimeout(()=>toast('Purani bina-screenshot entries Hisaab mein muntaqil kar di gayin'),1500);state.statements=(s.statements||[]).map(x=>({...x,rows:[]}))}}catch(e){console.warn(e)}
   if(state.settings.noSave){state.entries=[];state.hisaab=[];state.statements=[];await wipeStore();await DB.set('state',{settings:state.settings,entries:[],statements:[]})}
   applySkin(state.settings.skin||'rangeen');
   loadSettingsUI();$('#hDate').value=todayIso();$('#hBulkDate').value=todayIso();if(state.settings.lang==='en')setLang('en',true);
