@@ -296,7 +296,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin-top:8px}
 .rp tbody.pair tr:first-child td{border-bottom:0}
 .rp tbody.pair{break-inside:avoid;page-break-inside:avoid}
 .pagebreak{break-before:page;page-break-before:always;height:0;border-top:3px double #9EA394;margin:28px 0}
-@media print{.pagebreak{border:0;margin:0}.rp .sec{break-before:page;page-break-before:always}}
+@media print{.pagebreak{border:0;margin:0}}
 .rp .sec{margin-top:26px;padding-top:6px;border-top:3px double #9EA394}
 .rp h3{font:600 15px/1.3 "Mukta",system-ui,sans-serif;margin:14px 0 2px;color:#16213A}
 .rp th.ref,.rp td.ref{width:62px;max-width:62px;font-size:10px;line-height:1.25;word-break:break-all;overflow-wrap:anywhere;color:#4A5266}
@@ -406,6 +406,46 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin-top:8px}
 :root[data-skin="raat"][data-theme] input[type=date]{color-scheme:dark}
 
 @media (max-width:760px){:root[data-skin][data-theme] header.top{backdrop-filter:none;-webkit-backdrop-filter:none}:root[data-skin="gulshan"][data-theme] header.top{background:#FFFFFF}:root[data-skin="raat"][data-theme] header.top{background:#0E1527}}
+
+/* ================= RANGEEN skin ================= */
+:root[data-skin="rangeen"]{--rubric:#E11D48;--rubric-wash:rgba(225,29,72,.09);--page:#EEF2FF;--leaf:#FFFFFF;--ink:#1E1B4B;--ink-2:#5B5F85;--rule:#E0E4F7;--rule-2:#C5CBEA;--accent:#4F46E5;--accent-wash:rgba(79,70,229,.10);--ochre:#D97706;--ochre-wash:rgba(245,158,11,.16);--indigo:#4F46E5;--indigo-wash:rgba(79,70,229,.10);--seal:#059669;--seal-wash:rgba(5,150,105,.10);--on-ink:#fff;--accent-ink:#fff;--f-rubric:"Mukta",system-ui,sans-serif;--f-text:"Mukta",system-ui,sans-serif;--r-card:18px;--r-btn:12px;--icon-w:2;--shadow:0 2px 4px rgba(79,70,229,.06),0 12px 28px rgba(79,70,229,.10)}
+:root[data-skin="rangeen"][data-theme] body{background:radial-gradient(900px 480px at 0% 0%,rgba(124,58,237,.12),transparent 60%),radial-gradient(800px 480px at 100% 10%,rgba(236,72,153,.10),transparent 60%),radial-gradient(700px 400px at 50% 100%,rgba(6,182,212,.10),transparent 60%),var(--page);background-attachment:fixed}
+:root[data-skin="rangeen"][data-theme] header.top{background:linear-gradient(115deg,#4338CA,#7C3AED 55%,#DB2777);border-bottom:0;box-shadow:0 8px 24px rgba(79,70,229,.30);--ink:#fff;--ink-2:#E0E7FF;--leaf:rgba(255,255,255,.16);--rule:rgba(255,255,255,.25);--rule-2:rgba(255,255,255,.45);--on-ink:#4338CA;--accent:#FDE68A;--accent-wash:rgba(255,255,255,.16);--accent-ink:#1E1B4B;--indigo:#FDE68A;--indigo-wash:rgba(255,255,255,.16);--rubric:#FDE68A;color:#fff}
+:root[data-skin="rangeen"][data-theme] header.top :is(input,select){color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color-scheme:dark}
+:root[data-skin="rangeen"][data-theme] header.top select option{color:#1E1B4B;background:#fff}
+:root[data-skin="rangeen"][data-theme] header.top .btn{color:#fff;border-color:rgba(255,255,255,.5)}
+:root[data-skin="rangeen"][data-theme] header.top .btn:hover{background:rgba(255,255,255,.18)}
+:root[data-skin="rangeen"][data-theme] header.top .iconbtn{color:#fff;border-color:rgba(255,255,255,.45)}
+:root[data-skin="rangeen"][data-theme] header.top .brand .mark{color:#FDE68A}
+:root[data-skin="rangeen"][data-theme] header.top nav.tabs button{color:#E0E7FF}
+:root[data-skin="rangeen"][data-theme] header.top nav.tabs button.on{color:#fff;border-bottom-color:#FDE68A}
+:root[data-skin="rangeen"][data-theme] header.top nav.tabs button.on svg{background:rgba(255,255,255,.22)}
+:root[data-skin="rangeen"][data-theme] header.top .langbtn span.on{background:#fff;color:#4338CA}
+nav.tabs button:nth-child(1) svg{color:#FDE68A}nav.tabs button:nth-child(2) svg{color:#86EFAC}nav.tabs button:nth-child(3) svg{color:#F9A8D4}nav.tabs button:nth-child(4) svg{color:#93C5FD}nav.tabs button:nth-child(5) svg{color:#FDBA74}nav.tabs button:nth-child(6) svg{color:#C4B5FD}
+@media (max-width:760px){:root[data-skin="rangeen"][data-theme] nav.tabs{background:linear-gradient(115deg,#4338CA,#7C3AED 55%,#DB2777)}}
+:root[data-skin="rangeen"][data-theme] .btn.pri{background:linear-gradient(135deg,#4F46E5,#9333EA);border:0;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+:root[data-skin="rangeen"][data-theme] header.top .btn.pri{background:#FDE68A;color:#1E1B4B;box-shadow:none}
+:root[data-skin="rangeen"][data-theme] .card{border-top:4px solid #4F46E5}
+:root[data-skin="rangeen"][data-theme] .card:nth-of-type(2n){border-top-color:#DB2777}
+:root[data-skin="rangeen"][data-theme] .card:nth-of-type(3n){border-top-color:#0891B2}
+:root[data-skin="rangeen"][data-theme] h2::after{background:linear-gradient(90deg,#4F46E5,#DB2777)}
+:root[data-skin="rangeen"][data-theme] table.t th{background:var(--accent-wash);color:#3730A3;border-bottom:0}
+:root[data-skin="rangeen"][data-theme] table.t tr:nth-child(even) td{background:rgba(79,70,229,.035)}
+:root[data-skin="rangeen"][data-theme] .drop::before{background:linear-gradient(135deg,#4F46E5,#DB2777)}
+:root[data-skin="rangeen"][data-theme] .closing .day{background:linear-gradient(90deg,#4338CA,#DB2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-skin="rangeen"][data-theme] .strip i.ok{background:#10B981;border-color:#10B981}
+:root[data-skin="rangeen"][data-theme] .strip i.wait{border-color:#F59E0B}
+:root[data-skin="rangeen"][data-theme] :is(.entry,.hrow){border-left:5px solid #C5CBEA}
+:root[data-skin="rangeen"][data-theme] .entry.matched,:root[data-skin="rangeen"][data-theme] .hrow.full{border-left-color:#10B981}
+:root[data-skin="rangeen"][data-theme] .entry.unmatched,:root[data-skin="rangeen"][data-theme] .hrow.none,:root[data-skin="rangeen"][data-theme] .hrow.ss{border-left-color:#E11D48}
+:root[data-skin="rangeen"][data-theme] .hrow.bank{border-left-color:#F59E0B}
+/* dashboard tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px}
+.kpi{border-radius:16px;padding:14px 16px;color:#fff;box-shadow:0 8px 20px rgba(30,27,75,.18)}
+.kpi b{display:block;font:700 30px/1.1 var(--f-num)}
+.kpi span{font-size:13px;opacity:.95}
+.kpi.k1{background:linear-gradient(135deg,#4F46E5,#7C3AED)}.kpi.k2{background:linear-gradient(135deg,#059669,#34D399)}.kpi.k3{background:linear-gradient(135deg,#E11D48,#FB923C)}.kpi.k4{background:linear-gradient(135deg,#0284C7,#22D3EE)}
+.rngnote{margin:-6px 0 12px}
 /* theme picker */
 .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 .skinpick{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--rule-2);background:var(--leaf);color:var(--ink);border-radius:12px;padding:8px 8px 10px;cursor:pointer;font:inherit}
@@ -421,6 +461,49 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin-top:8px}
 .skinpick small{font:400 13px/1.35 var(--f-ui);color:var(--ink-2)}
 </style>
 
+
+<style id="rpCss">
+/* ---- report: rangeen kaghaz + kam jagah wali print ---- */
+.rp h1{color:#3730A3}
+.rp .sum{border-top:0;border-bottom:0;gap:10px}
+.rp .sum div{background:#F5F3FF;border-left:4px solid #6D28D9;border-radius:8px;margin:0;padding:8px 14px}
+.rp .sum div:nth-child(4n+2){background:#ECFDF5;border-left-color:#059669}
+.rp .sum div:nth-child(4n+3){background:#FFF1F2;border-left-color:#E11D48}
+.rp .sum div:nth-child(4n+4){background:#FFFBEB;border-left-color:#D97706}
+.rp th{background:#EEF2FF;color:#3730A3;border-bottom:1.5px solid #6D28D9}
+.rp tbody.pair:nth-of-type(even) tr:first-child td{background:#FAFAFF}
+.rp .sec{margin-top:14px;padding-top:0;border-top:0}
+#reportPreview .rp .sec>h2{border:0;color:#fff;background:linear-gradient(90deg,#4338CA,#DB2777)!important;font:700 14px/1.3 "Mukta",system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#4338CA,#DB2777);border-radius:6px;padding:5px 10px;margin:0 0 4px}
+.rp .endsum{margin-top:18px;border-top:3px solid #4338CA;padding-top:4px;break-inside:avoid}
+.rp .endsum h2{color:#3730A3;margin-top:8px}
+.rp .endsum table{margin-bottom:6px}
+.rp .ss{width:56px}
+.rp .noprint{}
+@page{size:A4;margin:8mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root[data-skin][data-theme] body,body{background:#fff!important}
+  .rp .noprint,.rp .topsum,.rp .section-summary-print-hide{display:none!important}
+  .rp{font-size:10.5px}
+  .rp h1{font-size:19px}
+  .rp .sub{font-size:10.5px;margin-top:2px}
+  .rp h2{font-size:14px;margin:10px 0 3px}
+  .rp .sec{break-before:auto!important;page-break-before:auto!important;margin-top:8px}
+  #reportPreview .rp .sec>h2{font-size:11.5px;padding:3px 8px;margin:0 0 3px}
+  .rp table{font-size:10.5px;margin-top:3px}
+  .rp th,.rp td{padding:2.5px 4px}
+  .rp th{font-size:10px}
+  .rp .ss{width:34px}
+  .rp .stmtline{font-size:9.5px}
+  .rp .crop{max-height:26px;width:auto;max-width:100%;object-fit:contain;object-position:left top}
+  .rp .sum{margin:6px 0;gap:6px}
+  .rp .sum div{padding:4px 10px;font-size:10.5px}
+  .rp .sum b{font-size:15px}
+  .rp .sign{margin-top:22px;font-size:11px}
+  .rp .say{margin:2px 0;font-size:10.5px}
+  #reportPreview{padding:0}
+}
+</style>
 </head>
 <body>
 <header class="top" id="topHeader">
@@ -432,6 +515,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink-2);margin-top:8px}
       <div class="dayfilter">
         <label class="rng"><span>Se</span><input type="date" id="fromInput" aria-label="Kis tareekh se"></label>
         <label class="rng"><span>Tak</span><input type="date" id="toInput" aria-label="Kis tareekh tak"></label>
+        <label class="rng" title="Bank statement ki do tareekhein hoti hain. Value Date = asli din, Posting = jis din bank ne likha"><span>Bank date</span><select id="bdSel" aria-label="Bank ki kaunsi tareekh"><option value="value">Value (asli)</option><option value="post">Posting</option></select></label>
         <button class="btn sm" id="todayBtn">Aaj</button>
         <button class="btn sm" id="monthBtn">Is mahina</button>
         <button class="btn sm" id="allDaysBtn">Sab din</button>
@@ -694,7 +778,7 @@ const banksIn=s=>{const o=[];for(const [r,n] of BANK_RE){const m=r.exec(s);if(m&
 
 /* ============ state + storage ============ */
 const state={
-  settings:{biz:'',dateFmt:'DMY',dayTol:0,amtTol:1,hTol:7,theme:'',v:3,noSave:true},
+  settings:{biz:'',dateFmt:'DMY',dayTol:0,amtTol:1,hTol:7,theme:'',v:3,noSave:true,bankDate:'value'},
   statements:[],   // {id,name,bank,pw?}  runtime: rows, pages, pdf
   hisaab:[],       // {id,created,date,amount,name,bank,note} apna likha hua hisaab
   entries:[],      // {id,created,date,amount,dir,sender,bank,ref,note,img,ocrText,match,lock,status}
@@ -840,7 +924,7 @@ async function parseStatement(stmt,pdf,onProg){
   if(!stmt.bank)stmt.bank=banksIn(firstText)[0]||bankIn(stmt.name)||'';
   rebuildRowIndex();
 }
-function rebuildRowIndex(){RT.crops=new Map();RT.rows=new Map();for(const s of state.statements)for(const r of (s.rows||[]))RT.rows.set(r.id,r)}
+function rebuildRowIndex(){RT.crops=new Map();RT.rows=new Map();let q=0;for(const s of state.statements)for(const r of (s.rows||[])){r.seq=q++;RT.rows.set(r.id,r)}}
 async function addPdfFiles(files){
   for(const f of files){
     if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name))continue;
@@ -871,6 +955,8 @@ function extractFromText(text){
   const lines=text.split(/\n/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
   const out={date:'',amount:null,sender:'',bank:'',ref:''};
   const d=findDates(text)[0];if(d)out.date=d.iso;
+  {const tm=text.match(/(?<![\d:.])([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?\s*([ap])\.?m\b/i)||text.match(/(?<![\d:.\/])([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?(?![\d:])/);
+   if(tm){let hh=+tm[1];const ap=(tm[3]||'').toLowerCase();if(ap==='p'&&hh<12)hh+=12;if(ap==='a'&&hh===12)hh=0;out.time=pad(hh)+':'+tm[2]}}
   // amount
   const NUM=/([\d][\d,]*(?:\.\d{1,2})?)/;
   let amt=null;
@@ -923,7 +1009,7 @@ async function runOcrQueue(){
       if(!state.entries.includes(e)){done++;continue}
       const w=await getWorker();const {data}=await w.recognize(f);
       e.ocrText=data.text||'';const x=extractFromText(e.ocrText);
-      if(!e.date)e.date=x.date;if(e.amount==null)e.amount=x.amount;if(!e.sender)e.sender=x.sender;if(!e.bank)e.bank=x.bank;if(!e.ref)e.ref=x.ref;if(x.toBank)e.toBank=x.toBank;
+      if(!e.date)e.date=x.date;if(!e.time&&x.time)e.time=x.time;if(e.amount==null)e.amount=x.amount;if(!e.sender)e.sender=x.sender;if(!e.bank)e.bank=x.bank;if(!e.ref)e.ref=x.ref;if(x.toBank)e.toBank=x.toBank;
     }catch(err){console.error(err);e.ocrErr=String(err.message||err);toast('OCR nahi hua — fields khud bhar dein')}
     e.status='pending';done++;runMatch();renderAll();save();
   }
@@ -963,8 +1049,9 @@ function runMatch(){
   const done=new Set();
   for(const p of pairs){if(done.has(p.e.id)||used.has(p.r.id))continue;p.e.match={rowId:p.r.id,score:p.score,why:p.why};done.add(p.e.id);used.add(p.r.id)}
   for(const e of state.entries){if(e.status==='ocr')continue;e.status=!rows.length?'pending':e.match?'matched':'unmatched'}
-  RT.used=used;
+  RT.used=used;RT.eByRow=new Map();for(const e of state.entries)if(e.match&&e.status!=='ocr')RT.eByRow.set(e.match.rowId,e);
   computeTransfers();computeHisaab();computeDups();
+  RT.eByRow=new Map();for(const e of state.entries)if(e.match&&e.status!=='ocr')RT.eByRow.set(e.match.rowId,e);
 }
 /* Apne do accounts ke darmiyan paisa: ek statement me debit, doosri me utna hi credit, usi transaction date par */
 function computeTransfers(){
@@ -976,7 +1063,7 @@ function computeTransfers(){
   const pairs=[];
   for(const d of outs)for(const c of ins){
     if(d.sid===c.sid)continue;const ca=rowCredit(c);if(ca==null||Math.abs(ca-d.debit)>tol+1e-9)continue;
-    if(!d.date||!c.date)continue;const dd=dayDiff(d.date,c.date);if(dd>dt)continue;
+    if(!d.date||!c.date)continue;const dd=Math.min(...[d.date,d.vdate].filter(Boolean).flatMap(x=>[c.date,c.vdate].filter(Boolean).map(y=>dayDiff(x,y))));if(dd>dt)continue;
     let sc=100-dd*20;const bt=bankIn(d.text),bc=bankIn(c.text);
     if(bt&&bt===(stmtOf(c).bank||''))sc+=15;if(bc&&bc===(stmtOf(d).bank||''))sc+=15;
     if(/own|self|transfer|ibft|ift|raast|ftr|funds/i.test(d.text+' '+c.text))sc+=5;
@@ -984,9 +1071,9 @@ function computeTransfers(){
   }
   pairs.sort((a,b)=>b.sc-a.sc);
   for(const p of pairs){if(RT.xfer.has(p.d.id)||RT.xfer.has(p.c.id))continue;
-    const t={out:p.d,in:p.c,amount:p.d.debit,date:p.d.date,days:p.dd,n:RT.transfers.length+1};
+    const t={out:p.d,in:p.c,amount:p.d.debit,date:bd(p.d),days:p.dd,n:RT.transfers.length+1};
     RT.transfers.push(t);RT.xfer.set(p.d.id,{role:'out',t});RT.xfer.set(p.c.id,{role:'in',t});}
-  RT.transfers.sort((a,b)=>a.date.localeCompare(b.date));RT.transfers.forEach((t,i)=>t.n=i+1);
+  RT.transfers.sort((a,b)=>a.date.localeCompare(b.date)||a.out.seq-b.out.seq);RT.transfers.forEach((t,i)=>t.n=i+1);
 }
 const bankName=r=>stmtOf(r).bank||stmtOf(r).name||'?';
 const vdCell=r=>r&&r.vdate?fmtDate(r.vdate):'—';
@@ -1006,7 +1093,7 @@ function party(r){
   return {name,bank};
 }
 const partyText=r=>{const p=party(r);return [p.name,p.bank].filter(Boolean).join(', ')||'—'};
-function transfersFor(){return (RT.transfers||[]).filter(t=>inRange(t.out.date)||inRange(t.in.date))}
+function transfersFor(){return (RT.transfers||[]).filter(t=>inRange(rowDay(t.out)))}
 const CASH_CATS=[
   ['Cash nikala',/\batm\b|cash\s*w|withdraw|\bcsh\b|self\s*(chq|cheque)|cash\s*(chq|cheque)|chq.*cash|cheque.*cash|counter\s*cash|\bcash\b/i],
   ['Bank charges / tax',/charge|\bfee\b|fees|commission|\bwht\b|w\.h\.t|withholding|\btax\b|excise|\bfed\b|\bsms\b|stamp|zakat|annual|maintenance/i],
@@ -1015,8 +1102,8 @@ const CASH_CATS=[
 ];
 function cashCat(r){for(const [n,re] of CASH_CATS)if(re.test(r.text))return n;return 'Doosri payment'}
 function cashOutRows(){
-  return [...RT.rows.values()].filter(r=>r.debit!=null&&!RT.xfer?.has(r.id)&&inRange(r.date))
-    .sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.page-b.page);
+  return [...RT.rows.values()].filter(r=>r.debit!=null&&!RT.xfer?.has(r.id)&&inRange(rowDay(r)))
+    .sort(rowCmp);
 }
 function candidatesFor(e){
   const rows=[...RT.rows.values()];const tol=+state.settings.amtTol||0;
@@ -1025,13 +1112,30 @@ function candidatesFor(e){
   return c.sort((a,b)=>(e.date&&a.date?dayDiff(e.date,a.date):0)-(e.date&&b.date?dayDiff(e.date,b.date):0)).slice(0,40);
 }
 function orphans(){
-  return [...RT.rows.values()].filter(r=>!RT.used.has(r.id)&&!(RT.xfer&&RT.xfer.has(r.id))&&(r.credit!=null||(!stmtOf(r).cols&&r.amounts.length&&r.debit==null))&&inRange(r.date));
+  return [...RT.rows.values()].filter(r=>!RT.used.has(r.id)&&!(RT.xfer&&RT.xfer.has(r.id))&&(r.credit!=null||(!stmtOf(r).cols&&r.amounts.length&&r.debit==null))&&inRange(rowDay(r))).sort(rowCmp);
 }
 const stmtOf=r=>state.statements.find(s=>s.id===r.sid)||{};
 const rowCredit=r=>r.credit??r.amounts[0]??null;
+/* ---- tareekh ka usool ----
+   Bank ki do tareekhein hoti hain: Date (jis din bank ne post ki) aur Value Date (asli din).
+   bd(r)    = bank ki apni asli tareekh (Settings: Value Date ya Posting Date)
+   rowDay(r)= us line ka din: pehle screenshot ki tareekh, phir hisaab ki tareekh, warna bd(r)
+   Filter sirf isi din ko dekhta hai; kuch bhi khud se nahi jorta. */
+const bd=r=>((state.settings.bankDate==='post'?r.date:(r.vdate||r.date))||'');
+function rowDay(r){
+  const e=RT.eByRow&&RT.eByRow.get(r.id);if(e&&e.date)return e.date;
+  const hid=RT.hByRow&&RT.hByRow.get(r.id);if(hid){const h=(state.hisaab||[]).find(x=>x.id===hid);if(h&&h.date)return h.date}
+  return bd(r);
+}
+/* tarteeb: pehle tareekh, phir statement ki apni line-tarteeb, phir screenshot ka waqt */
+const ordCmp=(a,b)=>(a.date||'9').localeCompare(b.date||'9')||((a.r?a.r.seq:1e9)-(b.r?b.r.seq:1e9))||(((a.e&&a.e.time)||'').localeCompare((b.e&&b.e.time)||''))||(((a.h&&a.h.created)||(a.e&&a.e.created)||0)-((b.h&&b.h.created)||(b.e&&b.e.created)||0));
+const rowOrd=r=>({date:rowDay(r),r});
+const rowCmp=(a,b)=>ordCmp(rowOrd(a),rowOrd(b));
+const entOrd=e=>({date:edate(e),r:e.match&&RT.rows.get(e.match.rowId),e});
+const entCmp=(a,b)=>ordCmp(entOrd(a),entOrd(b));
 
 /* ============ rendering ============ */
-function edate(e){if(e.date)return e.date;const r=e.match&&RT.rows.get(e.match.rowId);return r?r.date:''}
+function edate(e){if(e.date)return e.date;const r=e.match&&RT.rows.get(e.match.rowId);return r?bd(r):''}
 function visibleEntries(){return state.entries.filter(e=>inRange(edate(e)))}
 function dayLeftovers(){
   const all=state.entries.length;const out={total:0,noDate:0,other:{},text:''};
@@ -1099,7 +1203,9 @@ function renderDash(){
   }
   const lo=dayLeftovers();
   const banner=lo.total?`<div class="lobanner"><span>${esc(lo.text)}</span><button class="btn sm" data-go="entries" data-status="nodate">Woh ${lo.total} dekhein</button></div>`:'';
-  $('#dashStats').innerHTML=`<div class="closing"><h1 class="day">${esc(title)}</h1>${banner}${body}</div>`;
+  const kpis=es.length?`<div class="kpis"><div class="kpi k1"><b>${es.length}</b><span>Screenshots · ${fmtAmt(sum(es))}</span></div><div class="kpi k2"><b>${m.length}</b><span>Bank mein mile · ${fmtAmt(sum(m))}</span></div><div class="kpi k3"><b>${u.length}</b><span>Nahi mile · ${fmtAmt(sum(u))}</span></div><div class="kpi k4"><b>${orph.length}</b><span>Bank mein, screenshot nahi</span></div></div>`:'';
+  const note=hasRange()?`<p class="sm muted rngnote">Sirf <b>${esc(rangeLabel())}</b> ki entries. Bank ki tareekh: <b>${state.settings.bankDate==='post'?'Posting Date':'Value Date (asli din)'}</b>. Koi doosra din khud se nahi jorta.</p>`:'';
+  $('#dashStats').innerHTML=`<div class="closing"><h1 class="day">${esc(title)}</h1>${note}${banner}${kpis}${body}</div>`;
   const eb=$('#entryBanner');if(eb)eb.innerHTML=banner;
   $('#helpBox').style.display=state.entries.length&&state.statements.length?'none':'';
   const grp=(key)=>{const g={};for(const e of es){const k=key(e)||'—';(g[k]=g[k]||{n:0,a:0,m:0}).n++;g[k].a+=+e.amount||0;if(e.status==='matched')g[k].m++}return Object.entries(g)};
@@ -1311,7 +1417,8 @@ function fillBankSel(){const sel=$('#rBank');if(!sel)return;const v=sel.value;
   sel.innerHTML='<option value="">Sab banks ek saath</option>'+state.statements.map(s=>`<option value="${s.id}">Sirf ${esc(s.bank||s.name)}</option>`).join('')+(state.statements.length>1?'<option value="__each">Har bank alag page par</option>':'');
   sel.value=[...sel.options].some(o=>o.value===v)?v:''}
 function reportData(){
-  const es=visibleEntries().filter(e=>{if(!RB)return true;const r=e.match&&RT.rows.get(e.match.rowId);return r&&r.sid===RB}).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.created-b.created);
+  const es=visibleEntries().filter(e=>{if(!RB)return true;const r=e.match&&RT.rows.get(e.match.rowId);return r&&r.sid===RB})
+    .slice().sort(entCmp);
   const sum=a=>a.reduce((s,e)=>s+(+e.amount||0),0);
   return {es,m:es.filter(e=>e.status==='matched'),u:es.filter(e=>e.status==='unmatched'),sum,orph:rOrphans()};
 }
@@ -1349,7 +1456,7 @@ function buildReport(opts){
    <div class="sub">${S.biz?'Bank Tasdeeq Report, ':''}${RB?'<b>'+esc(rbName())+'</b>, ':''}${esc(rangeLabel())}, Banai gai: ${new Date().toLocaleString('en-GB')}<br>
    Statements: ${state.statements.filter(s=>!RB||s.id===RB).map(s=>esc((s.bank?s.bank+' — ':'')+s.name)).join(', ')||'—'}</div>`;
   const bankSummary=ordered.map(([bank,g])=>`<tr><td>${esc(bank)}</td><td>${g.entries.length}</td><td>${g.verified.length}</td><td><b>${fmtAmt(sum(g.verified))}</b></td><td>${fmtAmt(sum(g.entries))}</td></tr>`).join('');
-  const summary=`<div class="sum">
+  const summaryHtml=`<div class="sum">
     <div>Total Number of Entries<b>${es.length}</b>${fmtAmt(sum(es))}</div>
     <div>Total Account Cash<b class="ok">${fmtAmt(verifiedTotal)}</b>${verified.length} verified deposits</div>
     <div>Total Bank Deposits<b>${fmtAmt(verifiedTotal)}</b>${verified.length} verified entries</div>
@@ -1363,7 +1470,7 @@ function buildReport(opts){
    <table><tr><th>Bank</th><th>Total Entries</th><th>Verified Deposits</th><th>Verified Deposit Total</th><th>All Entry Amount</th></tr>${bankSummary||'<tr><td colspan="5">No bank entries</td></tr>'}</table>`;
   const ncol=6+(opts.shots?1:0);
   const entryTable=entries=>entries.length?`<table><tr><th>#</th>${opts.shots?'<th>Screenshot</th>':''}<th>Date</th><th>Amount</th><th>Bhejne wala / Bank</th><th class="ref">Ref</th><th>Status &amp; Statement</th></tr>
-    ${entries.map((e,i)=>{const r=e.match&&RT.rows.get(e.match.rowId);return `<tbody class="pair"><tr><td>${i+1}</td>${opts.shots?`<td>${e.img?`<img class="ss" src="${e.img}">`:'Manual'}</td>`:''}<td>${e.date?fmtDate(e.date):(r?fmtDate(r.date)+'<br><small>(statement se)</small>':'—')}</td><td><b>${fmtAmt(e.amount)}</b>${e.dir==='out'?'<br><small>(gayi)</small>':''}</td><td>${esc(e.sender||(r&&party(r).name)||'—')}<br><small>${esc(e.bank||(r&&party(r).bank)||'—')}</small></td><td class="ref">${esc(e.ref||'—')}</td>
+    ${entries.map((e,i)=>{const r=e.match&&RT.rows.get(e.match.rowId);return `<tbody class="pair"><tr><td>${i+1}</td>${opts.shots?`<td>${e.img?`<img class="ss" src="${e.img}">`:'Manual'}</td>`:''}<td>${e.date?fmtDate(e.date)+(e.time?'<br><small>'+esc(e.time)+'</small>':''):(r?fmtDate(bd(r))+'<br><small>(statement se)</small>':'—')}</td><td><b>${fmtAmt(e.amount)}</b>${e.dir==='out'?'<br><small>(gayi)</small>':''}</td><td>${esc(e.sender||(r&&party(r).name)||'—')}<br><small>${esc(e.bank||(r&&party(r).bank)||'—')}</small></td><td class="ref">${esc(e.ref||'—')}</td>
       <td>${r?`<span class="ok">✓ Statement me mili</span> <span class="stmtline">${esc(stmtOf(r).bank||stmtOf(r).name)}, page ${r.page}<br>Txn ${fmtDate(r.date)}${r.vdate?', Value '+fmtDate(r.vdate):''}</span>`:e.status==='unmatched'?'<span class="bad">✗ Statement me nahi mili</span>':'Statement baqi'}${RT.dupE.has(e.id)?`<br><span class="bad">Double: #${RT.dupE.get(e.id).n} jaisa</span>`:''}${(state.hisaab||[]).length&&e.dir!=='out'?(RT.hByEntry.has(e.id)?'<br><span class="ok">✓ Hisaab mein likha hai</span>':'<br><span class="bad">✗ Hisaab mein nahi likha</span>'):''}
       </td></tr>${r&&opts.crops?`<tr class="croprow"><td></td><td colspan="${ncol-1}"><img class="crop" src="${cropRow(r)}" alt="Statement ki line"></td></tr>`:''}</tbody>`}).join('')}</table>`:'<p>Is bank ki koi entry nahi.</p>';
   let body='';
@@ -1372,7 +1479,7 @@ function buildReport(opts){
   });
   const lo=dayLeftovers();const noteH=lo.total?`<div class="note">${esc(lo.text)}</div>`:'';
   const orphT=opts.orph&&orph.length?`<h2>Statement me credit hai, lekin screenshot nahi mila (${orph.length})</h2><table><tr><th>#</th><th>Transaction Date</th><th>Value Date</th><th>Naam</th><th>Bank</th><th>Credit</th></tr>${orph.map((r,i)=>`<tr><td>${i+1}</td><td>${fmtDate(r.date)}</td><td>${vdCell(r)}</td><td>${esc(party(r).name||'—')}</td><td>${esc(party(r).bank||'—')}<br><small>${esc(stmtOf(r).bank||'')} mein, page ${r.page}</small></td><td>${fmtAmt(rowCredit(r))}</td></tr>`).join('')}</table>`:'';
-  return `<div class="rp">${head}${summary}${noteH}${body}${orphT}<div class="sign"><span>Tayyar karne wala</span><span>Tasdeeq karne wala</span></div></div>`;
+  return `<div class="rp">${head}<div class="noprint topsum">${summaryHtml}</div>${noteH}${body}${orphT}<div class="endsum"><h2>Kul khulasa</h2>${summaryHtml}</div><div class="sign"><span>Tayyar karne wala</span><span>Tasdeeq karne wala</span></div></div>`;
 }
 function reportOpts(){return {crops:$('#rCrops').checked,shots:$('#rShots').checked,orph:$('#rOrph').checked}}
 let repSeq=0;
@@ -1391,7 +1498,9 @@ async function renderReport(){const t=$('#rType').value;const o=reportOpts();con
     RB='';
     if(rows.some(r=>!RT.crops.has(r.id))){$('#reportPreview').innerHTML='<div class="empty">Statement ki lines ki saaf tasveerein ban rahi hain…</div>';await ensureCrops(rows);if(my!==repSeq)return}}
   const parts=sids.map(sid=>{RB=sid;return build()});RB='';
-  $('#reportPreview').innerHTML=parts.join('<div class="pagebreak"></div>')}
+  $('#reportPreview').innerHTML=parts.join('<div class="pagebreak"></div>');
+  $$('#reportPreview .rp').forEach(rp=>{if(rp.querySelector('.endsum'))return;const sm=rp.querySelector('.sum');if(!sm)return;
+    const c=document.createElement('div');c.className='endsum';c.innerHTML='<h2>Kul khulasa</h2>';c.appendChild(sm.cloneNode(true));sm.classList.add('noprint');rp.insertBefore(c,rp.querySelector('.sign'))})}
 function rpHead(title){const S=state.settings;
   return `<h1>${esc(S.biz||title)}</h1><div class="sub">${S.biz?esc(title)+', ':''}${RB?'<b>'+esc(rbName())+'</b>, ':''}${esc(rangeLabel())}, banai gai: ${new Date().toLocaleString('en-GB')}<br>Statements: ${state.statements.filter(s=>!RB||s.id===RB).map(s=>esc((s.bank?s.bank+' — ':'')+s.name)).join(', ')||'—'}</div>`}
 function buildXferReport(o){
@@ -1406,7 +1515,7 @@ function buildXferReport(o){
   return `<div class="rp">${h}<div class="sign"><span>Tayyar karne wala</span><span>Tasdeeq karne wala</span></div></div>`;
 }
 function buildOrphReport(o){
-  const or=rOrphans().slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||bankName(a).localeCompare(bankName(b))||a.page-b.page);
+  const or=rOrphans().slice().sort(rowCmp);
   const tot=or.reduce((a,r)=>a+(rowCredit(r)||0),0);
   const byBank={};for(const r of or){const b=bankName(r);(byBank[b]=byBank[b]||{n:0,a:0}).n++;byBank[b].a+=rowCredit(r)||0}
   let h=rpHead('Bina screenshot credits')+`<div class="sum"><div>Bank mein aaye, screenshot nahi<b class="bad">${or.length}</b>${fmtAmt(tot)}</div>${Object.entries(byBank).map(([b,v])=>`<div>${esc(b)}<b>${fmtAmt(v.a)}</b>${v.n} credits</div>`).join('')}</div>
@@ -1435,7 +1544,7 @@ function waTextCore(){
   if(t0==='full')return waFull();
   if(t0==='hisaab')return waHisaab();
   if(t0==='xfer'){const xs=rXfers();let t=`*Banks ke darmiyan transfer* — ${day}\nKul: ${xs.length}, ${fmtAmt(xs.reduce((a,x)=>a+x.amount,0))}\n\n`;xs.forEach(x=>{t+=`${x.n}. ${fmtAmt(x.amount)} — ${bankName(x.out)} se nikal kar ${bankName(x.in)} mein — ${fmtDate(x.out.date)}\n`});return t}
-  if(t0==='orph'){const or=rOrphans().slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||bankName(a).localeCompare(bankName(b))||a.page-b.page);let t=`*Bina screenshot credits* — ${day}\nKul: ${or.length}, ${fmtAmt(or.reduce((a,r)=>a+(rowCredit(r)||0),0))}\n\n`;or.forEach((r,i)=>{const p=party(r);t+=`${i+1}. ${fmtDate(r.date)} — ${fmtAmt(rowCredit(r))} — ${p.name||'?'}${p.bank?' ('+p.bank+')':''} — ${bankName(r)} mein\n`});return t}
+  if(t0==='orph'){const or=rOrphans().slice().sort(rowCmp);let t=`*Bina screenshot credits* — ${day}\nKul: ${or.length}, ${fmtAmt(or.reduce((a,r)=>a+(rowCredit(r)||0),0))}\n\n`;or.forEach((r,i)=>{const p=party(r);t+=`${i+1}. ${fmtDate(r.date)} — ${fmtAmt(rowCredit(r))} — ${p.name||'?'}${p.bank?' ('+p.bank+')':''} — ${bankName(r)} mein\n`});return t}
   if(t0==='cash'){const co=rCash();const g={};co.forEach(r=>{const c=cashCat(r);g[c]=(g[c]||0)+r.debit});let t=`*Cash out report* — ${day}\nKul nikla: ${fmtAmt(co.reduce((a,r)=>a+r.debit,0))} (${co.length} lines)\n`;for(const [k,v] of Object.entries(g))t+=`• ${k}: ${fmtAmt(v)}\n`;t+='\n';co.forEach((r,i)=>{t+=`${i+1}. ${fmtDate(r.date)} — ${bankName(r)} — ${fmtAmt(r.debit)} — ${cashCat(r)}${party(r).name?' ('+party(r).name+')':''}\n`});return t}
   const {es,m,u,sum}=reportData();const S=state.settings;
   let t=`*${S.biz||'Bank Tasdeeq Report'}* — ${rangeLabel()}\nKul: ${es.length} entries, ${fmtAmt(sum(es))}\n✅ Statement me mili: ${m.length} (${fmtAmt(sum(m))})\n❌ Nahi mili: ${u.length} (${fmtAmt(sum(u))})\n\n`;
@@ -1529,14 +1638,15 @@ $('#rRefresh').onclick=renderReport;
 $('#rPrint').onclick=async()=>{await renderReport();setTimeout(()=>window.print(),150)};
 $('#rWa').onclick=async()=>{const t=L(waText());try{await navigator.clipboard.writeText(t);toast('Text copy ho gaya — WhatsApp me paste karein')}catch(_){openModal(`<h2>WhatsApp text</h2><textarea style="height:260px">${esc(t)}</textarea>`)}};
 $('#rHtml').onclick=async()=>{
-  await renderReport();const own=[...document.styleSheets].find(x=>!x.href);const css=[...own.cssRules].map(r=>r.cssText).filter(t=>t.startsWith('.rp')).join('\n');
+  await renderReport();const own=[...document.styleSheets].find(x=>!x.href);const css=[...own.cssRules].map(r=>r.cssText).filter(t=>t.startsWith('.rp')).join('\n')+'\n'+$('#rpCss').textContent;
   const html=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${L('Bank Tasdeeq Report')}</title><style>body{font:14px system-ui,Arial,sans-serif;margin:20px;color:#111}${css}</style></head><body>${$('#reportPreview').innerHTML}</body></html>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`${({full:'Mukammal-Report',hisaab:'Hisaab-Tasdeeq',tasdeeq:'Bank-Tasdeeq',orph:'Bina-Screenshot-Credits',xfer:'Bank-Transfers',cash:'Cash-Out'})[$('#rType').value]}${(()=>{const v=$('#rBank').value;if(!v)return '';if(v==='__each')return '-har-bank';const st=state.statements.find(x=>x.id===v);return '-'+String(st?(st.bank||st.name):'').replace(/[^A-Za-z0-9]+/g,'-')})()}-${rangeSlug()}.html`;a.click();
 };
 
-function loadSettingsUI(){const S=state.settings;$('#sNoSave').checked=!!S.noSave;noSaveHelp();$('#sBiz').value=S.biz;$('#sFmt').value=S.dateFmt;$('#sDay').value=S.dayTol;$('#sAmt').value=S.amtTol;$('#sHTol').value=S.hTol??7}
+function loadSettingsUI(){const S=state.settings;$('#sNoSave').checked=!!S.noSave;noSaveHelp();$('#sBiz').value=S.biz;$('#sFmt').value=S.dateFmt;$('#sDay').value=S.dayTol;$('#bdSel').value=S.bankDate||'value';$('#sAmt').value=S.amtTol;$('#sHTol').value=S.hTol??7}
 $('#sBiz').oninput=e=>{state.settings.biz=e.target.value;save()};
 $('#sFmt').onchange=async e=>{state.settings.dateFmt=e.target.value;save();toast('Statements dobara parh raha hoon…');await reloadAllStatements();renderAll()};
+$('#bdSel').onchange=e=>{state.settings.bankDate=e.target.value;runMatch();save();renderAll()};
 $('#sDay').onchange=e=>{state.settings.dayTol=Math.max(0,+e.target.value||0);runMatch();save();renderAll()};
 $('#sHTol').onchange=e=>{state.settings.hTol=Math.max(0,Math.round(+e.target.value||0));runMatch();save();renderAll()};
 $('#sAmt').onchange=e=>{state.settings.amtTol=Math.max(0,+e.target.value||0);runMatch();save();renderAll()};
@@ -1582,14 +1692,9 @@ const HST={
   none:['bad','Na screenshot, na bank'],
   wait:['wait','Screenshot aur statement ka intezar']
 };
-const hDate=h=>{if(h.date)return h.date;const x=RT.hl&&RT.hl.get(h.id);const r=x&&x.rowId&&RT.rows.get(x.rowId);if(r)return r.date;const e=x&&x.entryId&&state.entries.find(y=>y.id===x.entryId);return e?e.date:''};
+const hDate=h=>{if(h.date)return h.date;const x=RT.hl&&RT.hl.get(h.id);const e=x&&x.entryId&&state.entries.find(y=>y.id===x.entryId);if(e&&e.date)return e.date;const r=x&&x.rowId&&RT.rows.get(x.rowId);return r?bd(r):''};
 const hInfo=h=>(RT.hl&&RT.hl.get(h.id))||{status:'wait'};
-function hDates(h){const x=RT.hl&&RT.hl.get(h.id);const r=x&&x.rowId&&RT.rows.get(x.rowId);const e=x&&x.entryId&&state.entries.find(y=>y.id===x.entryId);return [h.date,r&&r.date,e&&edate(e)].filter(Boolean)}
-/* jo hisaab entry abhi na mili ho, woh us tareekh par bhi dikhe jahan isi amount ka screenshot ya bank credit hai */
-function hNearInRange(h){const x=hInfo(h);if(x.status==='full')return false;const tol=+state.settings.amtTol||0;const same=v=>v!=null&&Math.abs(v-h.amount)<=tol+1e-9;
-  if(!x.rowId&&[...RT.rows.values()].some(r=>inRange(r.date)&&creditRow(r)&&same(rowCredit(r))&&!RT.hByRow.has(r.id)))return true;
-  if(!x.entryId&&state.entries.some(e=>e.dir!=='out'&&inRange(edate(e))&&same(e.amount)&&!RT.hByEntry.has(e.id)))return true;return false}
-const visibleHisaab=()=>(state.hisaab||[]).filter(h=>{if(!hasRange())return true;const ds=hDates(h);return (ds.length&&ds.some(inRange))||hNearInRange(h)});
+const visibleHisaab=()=>(state.hisaab||[]).filter(h=>{if(!hasRange())return true;const d=hDate(h);return !!d&&inRange(d)});
 const hEntry=id=>id?state.entries.find(e=>e.id===id):null;
 function nameHits(name,text){const t=(text||'').toLowerCase();let n=0;for(const w of (name||'').toLowerCase().split(/[^a-z0-9]+/))if(w.length>=3&&!['bank','limited','ltd','account','the','and','mr','mrs','pvt'].includes(w)&&t.includes(w))n++;return n}
 function creditRow(r){return !(RT.xfer&&RT.xfer.has(r.id))&&(r.credit!=null||(!stmtOf(r).cols&&r.amounts.length&&r.debit==null))}
@@ -1659,8 +1764,8 @@ function hisaabChip(st){const [c,t]=HST[st]||HST.wait;return `<span class="seal 
 function hMark(e){if(!(state.hisaab||[]).length||e.dir==='out')return '';return RT.hByEntry&&RT.hByEntry.has(e.id)?'<span class="chip ok hmark">✓ Hisaab mein likha hai</span>':'<span class="chip bad hmark">✗ Hisaab mein nahi likha</span>'}
 function rowHMark(r){if(!(state.hisaab||[]).length)return '';return RT.hByRow&&RT.hByRow.has(r.id)?'<span class="chip ok">✓ Hisaab mein</span>':'<span class="chip bad">Hisaab mein nahi</span>'}
 /* bank mein aaye credits / screenshots jo hisaab mein nahi */
-const creditsNotInHisaab=()=>[...RT.rows.values()].filter(r=>creditRow(r)&&inRange(r.date)&&!RT.hByRow.has(r.id));
-const shotsNotInHisaab=()=>visibleEntries().filter(e=>e.dir!=='out'&&e.amount>0&&!RT.hByEntry.has(e.id));
+const creditsNotInHisaab=()=>[...RT.rows.values()].filter(r=>creditRow(r)&&inRange(rowDay(r))&&!RT.hByRow.has(r.id)).sort(rowCmp);
+const shotsNotInHisaab=()=>visibleEntries().filter(e=>e.dir!=='out'&&e.amount>0&&!RT.hByEntry.has(e.id)).sort(entCmp);
 function hisaabTally(withBtns){
   const hs=visibleHisaab();const bankOnly=creditsNotInHisaab();if(!hs.length&&!bankOnly.length)return '';
   const sum=a=>a.reduce((s,h)=>s+(+h.amount||0),0);const by=k=>hs.filter(h=>hInfo(h).status===k);
@@ -1724,7 +1829,7 @@ function addHisaab(list){if(!list.length)return;state.hisaab=state.hisaab||[];
   list.forEach((h,i)=>{h.created=Date.now()+i;state.hisaab.unshift(h)});runMatch();save();renderAll()}
 /* report */
 function rHisaab(){return visibleHisaab().filter(h=>{if(!RB)return true;const x=hInfo(h);const r=x.rowId&&RT.rows.get(x.rowId);return r&&r.sid===RB})
-  .slice().sort((a,b)=>(hDate(a)||'').localeCompare(hDate(b)||'')||a.created-b.created)}
+  .slice().sort((a,b)=>{const o=h=>{const x=hInfo(h);return {date:hDate(h),r:x.rowId&&RT.rows.get(x.rowId),h}};return ordCmp(o(a),o(b))})}
 function buildHisaabReport(o){
   const hs=rHisaab();const sum=a=>a.reduce((s,h)=>s+(+h.amount||0),0);const by=k=>hs.filter(h=>hInfo(h).status===k);
   const full=by('full'),bank=by('bank'),miss=hs.filter(h=>['ss','none'].includes(hInfo(h).status));
@@ -1767,6 +1872,7 @@ $('#hClear').onclick=()=>{if((state.hisaab||[]).length&&confirm('Hisaab ki sab e
 /* ============ themes ============ */
 // [key, naam, tafseel, page, header, card, ink, accent, card radius, button radius, light/dark]
 const SKINS=[
+  ['rangeen','Rangeen','Chamakte rang: jamni-gulabi header, rangeen tiles aur cards','#EEF2FF','#4F46E5','#FFFFFF','#1E1B4B','#4F46E5',16,12,'light'],
   ['folio','Folio','Purani kitaab jaisa: double lakeerein aur laal sar-khi','#E9EBE4','#F6F6F1','#F6F6F1','#16213A','#B0182B',2,3,''],
   ['folio-dark','Folio raat','Wohi Folio, andhere mein','#12151C','#1A1E27','#1A1E27','#E7E9E1','#F0566A',2,3,'dark'],
   ['saaf','Saaf','Safed aur neela, gol cards, halka saaya','#F3F5F9','#FFFFFF','#FFFFFF','#111827','#2563EB',10,8,'light'],
@@ -1781,7 +1887,7 @@ function applySkin(k){
   state.settings.skin=sk[0];
 }
 function openSkinPicker(){
-  const cur=state.settings.skin||'folio';
+  const cur=state.settings.skin||'rangeen';
   openModal(`<h2>Theme chunein</h2><p class="sm muted" style="margin:0">Rang, cards, buttons, icons aur fonts sab badal jaate hain. Report ka kaghaz hamesha safed rehta hai.</p>
     <div class="skins">${SKINS.map(([k,n,d,pg,hd,cd,ink,ac,rc,rb])=>`<button class="skinpick${cur===k?' on':''}" data-skin-pick="${k}">
       <span class="sk-prev" style="background:${pg}"><i style="background:${hd};border-bottom:2px solid ${k==='passbook'?ac:ink+'22'}"></i>
@@ -1800,17 +1906,17 @@ function fullItems(){
   for(const h of visibleHisaab()){const x=hInfo(h);const r=rowOf(x.rowId);const e=hEntry(x.entryId);
     if(e)usedE.add(e.id);if(r)usedR.add(r.id);
     const k=r&&e?'LSB':r?'LB':e?'LS':'L';
-    items.push({k,h,e,r,amt:+h.amount||0,date:(r&&r.date)||(e&&edate(e))||h.date||''})}
+    items.push({k,h,e,r,amt:+h.amount||0,date:h.date||(e&&edate(e))||(r&&rowDay(r))||''})}
   const undated=[];
   for(const e of state.entries){if(usedE.has(e.id)||e.dir==='out'||e.status==='ocr')continue;
     const d=edate(e);if(!d){if(hasRange())undated.push(e);else items.push({k:'S',e,amt:+e.amount||0,date:''});continue}
     if(!inRange(d))continue;const r=e.match&&rowOf(e.match.rowId);if(r)usedR.add(r.id);
     items.push({k:r?'SB':'S',e,r,amt:+e.amount||0,date:d})}
-  for(const r of RT.rows.values()){if(usedR.has(r.id)||!creditRow(r)||!inRange(r.date))continue;
+  for(const r of RT.rows.values()){if(usedR.has(r.id)||!creditRow(r)||!inRange(rowDay(r)))continue;
     if(state.entries.some(e=>e.match&&e.match.rowId===r.id))continue;
-    items.push({k:'B',r,amt:rowCredit(r)||0,date:r.date})}
-  const outShots=visibleEntries().filter(e=>e.dir==='out');
-  items.sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||a.amt-b.amt);
+    items.push({k:'B',r,amt:rowCredit(r)||0,date:rowDay(r)})}
+  const outShots=visibleEntries().filter(e=>e.dir==='out').sort(entCmp);
+  items.sort(ordCmp);
   return {items,undated,outShots,cash:cashOutRows(),xfers:transfersFor()};
 }
 const FULL_SECS=[
@@ -1828,15 +1934,15 @@ function fullRow(it,i,o){
   const bank=(h&&h.bank)||(e&&e.bank)||(r&&party(r).bank)||'';
   const L=h?yes('Hisaab')+`<div class="stmtline">${fmtDate(h.date)}${RT.dupH.has(h.id)?' · <b class="bad">Double likha</b>':''}</div>`:no('Hisaab mein nahi');
   const S=e?(o.shots&&e.img?`<img class="ss" src="${e.img}"><br>`:'')+yes('Screenshot')+`<div class="stmtline">${esc(e.sender||'')}${e.ref?' · '+esc(e.ref):''}${RT.dupE.has(e.id)?' · <b class="bad">Double</b>':''}</div>`:no('Screenshot nahi');
-  const B=r?yes('Statement')+`<div class="stmtline">${esc(bankName(r))}, page ${r.page}<br>Txn ${fmtDate(r.date)}</div>`:state.statements.length?no('Statement mein nahi'):'<span>Statement nahi daali</span>';
-  return `<tbody class="pair"><tr><td>${i+1}</td><td>${it.date?fmtDate(it.date):'—'}</td><td><b>${fmtAmt(it.amt)}</b></td><td>${esc(name)}${bank?`<br><small>${esc(bank)}</small>`:''}</td><td>${L}</td><td>${S}</td><td>${B}</td></tr>${r&&o.crops?`<tr class="croprow"><td></td><td colspan="6"><img class="crop" src="${cropRow(r)}" alt="Statement ki line"></td></tr>`:''}</tbody>`;
+  const B=r?yes('Statement')+`<div class="stmtline">${esc(bankName(r))}, page ${r.page}<br>Date ${fmtDate(r.date)}${r.vdate&&r.vdate!==r.date?' · Value '+fmtDate(r.vdate):''}</div>`:state.statements.length?no('Statement mein nahi'):'<span>Statement nahi daali</span>';
+  return `<tbody class="pair"><tr><td>${i+1}</td><td>${it.date?fmtDate(it.date):'—'}${it.e&&it.e.time?`<br><small>${esc(it.e.time)}</small>`:''}</td><td><b>${fmtAmt(it.amt)}</b></td><td>${esc(name)}${bank?`<br><small>${esc(bank)}</small>`:''}</td><td>${L}</td><td>${S}</td><td>${B}</td></tr>${r&&o.crops?`<tr class="croprow"><td></td><td colspan="6"><img class="crop" src="${cropRow(r)}" alt="Statement ki line"></td></tr>`:''}</tbody>`;
 }
 function buildFullReport(o){
   const d=fullData();const cashTot=d.cash.reduce((a,r)=>a+r.debit,0);
   const sumRows=d.secs.map((s,i)=>`<tr><td>${i+1}</td><td class="${s.cls==='ok'?'ok':s.cls==='bad'?'bad':''}">${esc(s.title)}</td><td>${s.n}</td><td><b>${fmtAmt(s.amt)}</b></td></tr>`).join('')+
-    `<tr><td>6</td><td>Cash out (bank se nikla)</td><td>${d.cash.length}</td><td><b>${fmtAmt(cashTot)}</b></td></tr>`+
-    (d.xfers.length?`<tr><td>7</td><td>Apne accounts ke darmiyan transfer</td><td>${d.xfers.length}</td><td><b>${fmtAmt(d.xfers.reduce((a,x)=>a+x.amount,0))}</b></td></tr>`:'')+
-    (d.undated.length?`<tr><td>8</td><td class="bad">Screenshot jin ki tareekh nahi parhi gayi</td><td>${d.undated.length}</td><td><b>${fmtAmt(d.undated.reduce((a,e)=>a+(+e.amount||0),0))}</b></td></tr>`:'');
+    `<tr><td>•</td><td>Cash out (bank se nikla)</td><td>${d.cash.length}</td><td><b>${fmtAmt(cashTot)}</b></td></tr>`+
+    (d.xfers.length?`<tr><td>•</td><td>Apne accounts ke darmiyan transfer</td><td>${d.xfers.length}</td><td><b>${fmtAmt(d.xfers.reduce((a,x)=>a+x.amount,0))}</b></td></tr>`:'')+
+    (d.undated.length?`<tr><td>•</td><td class="bad">Screenshot jin ki tareekh nahi parhi gayi</td><td>${d.undated.length}</td><td><b>${fmtAmt(d.undated.reduce((a,e)=>a+(+e.amount||0),0))}</b></td></tr>`:'');
   const seenVerifiedRows=new Set();
   const verifiedItems=d.items.filter(it=>{
     const h=it.h,r=it.r;
@@ -1865,9 +1971,10 @@ function buildFullReport(o){
   const matchPercent=totalStatementDeposits>0?Math.min(100,(totalVerified/totalStatementDeposits)*100):0;
   const transferTotal=d.xfers.reduce((a,x)=>a+(+x.amount||0),0);
   const allEntries=d.items.length+d.cash.length+d.xfers.length+d.outShots.length+d.undated.length;
-  let h=rpHead('Mukammal report')+`<p class="say">Is report mein chuni hui tareekh ka sara data hai. Har entry sirf ek hisse mein aati hai, aur har hissa alag page par print hota hai.</p>
-    <div class="sum"><div>Total Number of Entries<b>${allEntries}</b></div><div>Total Bank Deposits<b>${fmtAmt(totalStatementDeposits)}</b>${statementDepositCount} statement credits</div><div>Matched Deposits<b class="ok">${fmtAmt(totalVerified)}</b>${verifiedItems.length} matched · ${matchPercent.toFixed(1)}% by amount</div><div>Unmatched Deposit Amount<b class="bad">${fmtAmt(Math.max(0,totalStatementDeposits-totalVerified))}</b>Statement total minus matched total</div><div>Total Account Cash<b class="ok">${fmtAmt(totalVerified)}</b>Verified deposits only</div><div>Total Bank Transfers<b>${fmtAmt(transferTotal)}</b>${d.xfers.length} transfers</div><div>Total Cash Out<b>${fmtAmt(cashTot)}</b>${d.cash.length} transactions</div></div>`+`<table class="section-summary-print-hide"><tr><th>#</th><th>Hissa</th><th>Entries</th><th>Raqam</th></tr>${sumRows}</table>
-    <h2>Bank-wise transaction summary</h2><table><tr><th>Bank</th><th>Total Deposits</th><th>Matched Deposits</th><th>Statement Deposit Total</th><th>Matched Amount</th></tr>${bankSummary||'<tr><td colspan="5">No bank entries</td></tr>'}</table>`;
+  const sumDiv=`<div class="sum"><div>Total Number of Entries<b>${allEntries}</b></div><div>Total Bank Deposits<b>${fmtAmt(totalStatementDeposits)}</b>${statementDepositCount} statement credits</div><div>Matched Deposits<b class="ok">${fmtAmt(totalVerified)}</b>${verifiedItems.length} matched · ${matchPercent.toFixed(1)}% by amount</div><div>Unmatched Deposit Amount<b class="bad">${fmtAmt(Math.max(0,totalStatementDeposits-totalVerified))}</b>Statement total minus matched total</div><div>Total Account Cash<b class="ok">${fmtAmt(totalVerified)}</b>Verified deposits only</div><div>Total Bank Transfers<b>${fmtAmt(transferTotal)}</b>${d.xfers.length} transfers</div><div>Total Cash Out<b>${fmtAmt(cashTot)}</b>${d.cash.length} transactions</div></div>`;
+  const secTbl=`<table><tr><th>#</th><th>Hissa</th><th>Entries</th><th>Raqam</th></tr>${sumRows}</table>`;
+  const bankTbl=`<h2>Bank-wise transaction summary</h2><table><tr><th>Bank</th><th>Total Deposits</th><th>Matched Deposits</th><th>Statement Deposit Total</th><th>Matched Amount</th></tr>${bankSummary||'<tr><td colspan="5">No bank entries</td></tr>'}</table>`;
+  let h=rpHead('Mukammal report')+`<div class="noprint topsum"><p class="say">Print mein khulasa (kitni transactions, kitni raqam) sab se aakhir mein aata hai. Tarteeb: pehle tareekh, phir bank statement ki apni line-tarteeb, phir waqt.</p>${sumDiv}</div>`;
   if(!(state.hisaab||[]).length)h+=`<p class="say">Hisaab mein abhi koi entry nahi likhi, is liye har screenshot "ledger mein record nahi" mein aayega.</p>`;
   orderedBanks.forEach(([bank,its],i)=>{
     const verified=its.filter(it=>verifiedItems.includes(it));
@@ -1888,6 +1995,7 @@ function buildFullReport(o){
   }
   if(d.xfers.length)h+=`<section class="sec"><h2>7. Apne accounts ke darmiyan transfer (${d.xfers.length})</h2><table><tr><th>#</th><th>Tareekh</th><th>Amount</th><th>Kahan se</th><th>Kahan</th></tr>${d.xfers.map((t,i)=>`<tr><td>${i+1}</td><td>${fmtDate(t.out.date)}</td><td><b>${fmtAmt(t.amount)}</b></td><td>${esc(bankName(t.out))}</td><td>${esc(bankName(t.in))}</td></tr>`).join('')}</table></section>`;
   if(d.undated.length)h+=`<section class="sec"><h2>8. Screenshot jin ki tareekh nahi parhi gayi (${d.undated.length})</h2><p class="say">In ki tareekh Screenshots tab mein theek kar dein, phir ye sahi hisse mein chale jayenge.</p><table><tr><th>#</th><th>Amount</th><th>Bhejne wala</th><th>Screenshot</th></tr>${d.undated.map((e,i)=>`<tr><td>${i+1}</td><td><b>${fmtAmt(e.amount)}</b></td><td>${esc(e.sender||'—')}</td><td>${o.shots&&e.img?`<img class="ss" src="${e.img}">`:''}</td></tr>`).join('')}</table></section>`;
+  h+=`<div class="endsum"><h2>Kul khulasa: kitni transactions, kitni raqam</h2>${sumDiv}${secTbl}${bankTbl}</div>`;
   return `<div class="rp">${h}<div class="sign"><span>Tayyar karne wala</span><span>Tasdeeq karne wala</span></div></div>`;
 }
 function waFull(){const d=fullData();const day=rangeLabel();const ic={ok:'✅',bad:'❌',warn:'🟡'};
@@ -2161,7 +2269,7 @@ addEventListener('appinstalled',()=>{installEvt=null;const b=$('#installBtn');if
   await DB.open();
   try{const s=await DB.get('state');if(s){Object.assign(state.settings,s.settings||{});if(!(state.settings.v>=2)){state.settings.dayTol=0;state.settings.v=2}if(!(state.settings.v>=3)){state.settings.noSave=true;state.settings.v=3}state.entries=(s.entries||[]).map(e=>e.status==='ocr'?{...e,status:'pending'}:e);state.hisaab=s.hisaab||[];if(migrateManual())setTimeout(()=>toast('Purani bina-screenshot entries Hisaab mein muntaqil kar di gayin'),1500);state.statements=(s.statements||[]).map(x=>({...x,rows:[]}))}}catch(e){console.warn(e)}
   if(state.settings.noSave){state.entries=[];state.hisaab=[];state.statements=[];await wipeStore();await DB.set('state',{settings:state.settings,entries:[],statements:[]})}
-  applySkin(state.settings.skin||(state.settings.theme==='dark'?'folio-dark':'folio'));
+  applySkin(state.settings.skin||'rangeen');
   loadSettingsUI();$('#hDate').value=todayIso();$('#hBulkDate').value=todayIso();if(state.settings.lang==='en')setLang('en',true);
   if(!window.pdfjsLib||!window.Tesseract)toast('Kuch libraries load nahi huin — internet on karke page reload karein');
   renderAll();

@@ -1,5 +1,5 @@
 /* Bank Checker: app ko install hone layak banata hai aur internet na ho to bhi khulta hai */
-const C='bank-checker-v3';
+const C='bank-checker-v4';
 const HOME=new URL('./',self.registration.scope).href;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./manifest.webmanifest','./bank-checker-192.png','./bank-checker-512.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
